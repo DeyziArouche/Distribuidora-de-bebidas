@@ -1,0 +1,386 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><style></style></head><body>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribuidora Premium | Drinks &amp; Beer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #020617;
+            --card: rgba(30, 41, 59, 0.5);
+            --text: #ffffff;
+            --primary: #f59e0b;
+            --accent: #ef4444;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top, #0f172a, #020617);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 0;
+            z-index: 999;
+            border-bottom: 1px solid var(--glass);
+        }
+        .nav { display: flex; justify-content: space-between; align-items: center; width: 90%; max-width: 1200px; margin: auto; }
+        .logo { font-weight: 700; font-size: 22px; color: var(--primary); }
+
+        .cart-btn { position: relative; cursor: pointer; font-size: 24px; }
+        .badge {
+            position: absolute; top: -5px; right: -8px;
+            background: var(--accent); border-radius: 50%;
+            padding: 2px 6px; font-size: 11px; font-weight: bold;
+        }
+
+        .hero {
+            min-height: 70vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1597290282695-edc43d0e7129?q=80&w=1920') center/cover;
+            position: relative;
+        }
+        .hero::after {
+            content: ""; position: absolute; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), #020617);
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+        .container { width: 90%; max-width: 1200px; margin: auto; padding: 60px 0; }
+        h2 { margin-bottom: 30px; border-left: 4px solid var(--primary); padding-left: 15px; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass);
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-body { padding: 20px; text-align: center; }
+        .price { color: var(--primary); font-weight: 700; font-size: 20px; margin-bottom: 15px; }
+
+        .btn {
+            background: var(--primary); color: #000; font-weight: 700;
+            padding: 12px 25px; border: none; border-radius: 40px;
+            cursor: pointer; width: 100%; text-transform: uppercase;
+        }
+
+        .checkout-form {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--glass);
+        }
+        .checkout-form input, .checkout-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--glass);
+            background: rgba(15, 23, 42, 0.8);
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+        .checkout-form select option { background: #0f172a; color: #ffffff; }
+
+        .pix-info {
+            display: none;
+            background: rgba(245, 158, 11, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid var(--primary);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* FOOTER CORRIGIDO */
+        footer {
+            background: #010409;
+            padding: 60px 0 20px 0;
+            border-top: 1px solid var(--glass);
+            margin-top: 50px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            width: 90%; max-width: 1200px; margin: auto;
+        }
+        .footer-box h4 { 
+            color: var(--primary); 
+            margin-bottom: 25px; 
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-box p, .footer-box li { font-size: 14px; opacity: 0.8; list-style: none; margin-bottom: 12px; }
+        .footer-box i { color: var(--primary); margin-right: 10px; width: 20px; text-align: center; }
+
+        /* REDES SOCIAIS CORRIGIDAS */
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a {
+            background: var(--glass);
+            width: 45px; height: 45px;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .social-links a i {
+            margin-right: 0 !important; /* Remove margem padrão que quebra a centralização */
+            font-size: 20px;
+            color: inherit; /* Segue a cor do link pai */
+        }
+        .social-links a:hover {
+            background: var(--primary);
+            color: #000; /* Ícone fica preto no fundo laranja para visibilidade */
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 12px; opacity: 0.6;
+        }
+
+        .cart {
+            position: fixed; right: -100%; top: 0;
+            width: 100%; max-width: 380px; height: 100%;
+            background: #0f172a; padding: 30px; z-index: 1000;
+            transition: 0.4s; box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+        .cart.open { right: 0; }
+        #cart-items { margin: 20px 0; }
+
+        .whatsapp {
+            position: fixed; bottom: 25px; right: 25px;
+            background: #25D366; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 998;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        .whatsapp svg { width: 35px; height: 35px; fill: white; }
+
+        @media(max-width: 600px) { .hero h1 { font-size: 2rem; } }
+    </style>
+
+
+
+<header>
+    <div class="nav">
+        <div class="logo">ADEGA PREMIUM</div>
+        <div class="cart-btn" onclick="toggleCart()">🛒 <span class="badge" id="badge">0</span></div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Bebidas Geladas 24h</h1>
+        <p>A melhor seleção da cidade na sua porta.</p>
+    </div>
+</section>
+
+<section class="container" id="menu">
+    <h2>Nossas Bebidas</h2>
+    <div class="grid" id="produtos"></div>
+</section>
+
+<div class="cart" id="cart">
+    <div style="display:flex; justify-content:space-between; align-items: center;">
+        <h2>Seu Pedido</h2>
+        <span style="cursor:pointer; font-size: 24px;" onclick="toggleCart()">✕</span>
+    </div>
+    <div id="cart-items"></div>
+    <div style="margin-bottom: 15px; border-top: 1px solid var(--glass); padding-top: 10px;">
+        <h3>Total: R$ <span id="total">0.00</span></h3>
+    </div>
+
+    <div class="checkout-form" id="checkout-section" style="display: none;">
+        <h4>Dados para Entrega</h4>
+        <input type="text" id="nome" placeholder="Seu Nome completo">
+        <input type="text" id="tel" placeholder="Telefone de Contato">
+        <input type="text" id="cidade" placeholder="Cidade">
+        <input type="text" id="bairro" placeholder="Bairro">
+        <input type="text" id="rua" placeholder="Rua / Quadra / Nº">
+        
+        <select id="pagamento" onchange="togglePixInfo()">
+            <option value="" disabled="" selected="">Forma de Pagamento</option>
+            <option value="Entrega">Pagar na Entrega (Cartão/Dinheiro)</option>
+            <option value="Pix">Pagar agora com Pix</option>
+        </select>
+
+        <div id="pix-area" class="pix-info">
+            Chave Pix: <b>contato@contatogmail.com</b><br>
+            <small>Envie o comprovante no WhatsApp após finalizar.</small>
+        </div>
+    </div>
+    <button class="btn" style="margin-top:10px" onclick="processarBotao()">Finalizar Pedido</button>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-box">
+            <h4>Adega Premium</h4>
+            <p>Sua distribuidora de confiança. Qualidade e rapidez na entrega sempre no ponto ideal.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-box">
+            <h4>Atendimento</h4>
+            <ul>
+                <li><i class="fa-solid fa-location-dot"></i> Rua das Flores, 123 - Centro</li>
+                <li><i class="fa-solid fa-phone"></i> (11) 99999-9999</li>
+                <li><i class="fa-solid fa-clock"></i> Terça a Domingo: 18h às 04h</li>
+            </ul>
+        </div>
+        <div class="footer-box">
+            <h4>Informações</h4>
+            <ul>
+                <li><i class="fa-solid fa-shield-halved"></i> Segurança e Privacidade</li>
+                <li><i class="fa-solid fa-file-contract"></i> Termos de Uso</li>
+                <li><i class="fa-solid fa-truck"></i> Regiões de Entrega</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Adega Premium. Se beber, não dirija.
+    </div>
+</footer>
+
+<div class="whatsapp" onclick="toggleCart()">
+    <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.6-2.8-23.6-8.7-45-27.7-16.6-14.9-27.9-33.3-31.1-38.9-3.2-5.5-.3-8.5 2.5-11.2 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.6 5.6-9.3 1.9-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg>
+</div>
+
+<script>
+const CONFIG = {
+    whatsapp: "5511999999999",
+    chavePix: "contato@contatogmail.com",
+    bebidas: [
+        { nome: "Whisky Red Label 1L", preco: 119.90, img: "https://images.unsplash.com/photo-1759673953885-ed55f5d382de?q=80&w=1074" },
+        { nome: "Vodka Absolut 1L", preco: 89.90, img: "https://images.unsplash.com/photo-1717378852295-adc1e5525f1b?q=80&w=988" },
+        { nome: "Cerveja Heineken 330ml", preco: 8.90, img: "https://images.unsplash.com/photo-1618885472179-5e474019f2a9?w=500" },
+        { nome: "Cerveja Corona 330ml", preco: 9.90, img: "https://images.unsplash.com/photo-1610827599199-bb6862830a72?q=80&w=1074" },
+        { nome: "Gin Tanqueray 750ml", preco: 129.90, img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=500" },
+        { nome: "Energético Red Bull 250ml", preco: 12.50, img: "https://images.unsplash.com/photo-1613218222876-954978a4404e?q=80&w=1170" },
+        { nome: "Vodka Smirnoff 998ml", preco: 39.90, img: "https://images.unsplash.com/photo-1706236810158-295a1deb3288?q=80&w=687" },
+        { nome: "Cerveja Budweiser 330ml", preco: 7.50, img: "https://images.unsplash.com/photo-1566633806327-68e152aaf26d?w=500" }
+    ]
+};
+
+let cart = [];
+
+function render() {
+    const container = document.getElementById("produtos");
+    CONFIG.bebidas.forEach((b, i) => {
+        container.innerHTML += `
+            <div class="card">
+                <img src="${b.img}" onerror="this.src='https://via.placeholder.com/300x250?text=Bebida'">
+                <div class="card-body">
+                    <h3>${b.nome}</h3>
+                    <p class="price">R$ ${b.preco.toFixed(2)}</p>
+                    <button class="btn" onclick="add(${i})">ADICIONAR</button>
+                </div>
+            </div>`;
+    });
+}
+
+function add(i) {
+    cart.push(CONFIG.bebidas[i]);
+    update();
+}
+
+function update() {
+    let total = 0;
+    let html = "";
+    const resumo = cart.reduce((acc, item) => {
+        acc[item.nome] = (acc[item.nome] || { ...item, qtd: 0 });
+        acc[item.nome].qtd += 1;
+        return acc;
+    }, {});
+
+    Object.values(resumo).forEach(item => {
+        total += item.preco * item.qtd;
+        html += `<div style="display:flex; justify-content:space-between; margin-bottom:10px">
+                    <span>${item.qtd}x ${item.nome}</span>
+                    <span>R$ ${(item.preco * item.qtd).toFixed(2)}</span>
+                 </div>`;
+    });
+
+    document.getElementById("cart-items").innerHTML = html || "Carrinho vazio";
+    document.getElementById("total").innerText = total.toFixed(2);
+    document.getElementById("badge").innerText = cart.length;
+    document.getElementById("checkout-section").style.display = cart.length > 0 ? "block" : "none";
+}
+
+function togglePixInfo() {
+    const pag = document.getElementById("pagamento").value;
+    document.getElementById("pix-area").style.display = pag === "Pix" ? "block" : "none";
+}
+
+function toggleCart() { document.getElementById("cart").classList.toggle("open"); }
+
+function processarBotao() {
+    const nome = document.getElementById("nome").value;
+    const tel = document.getElementById("tel").value;
+    const cidade = document.getElementById("cidade").value;
+    const bairro = document.getElementById("bairro").value;
+    const rua = document.getElementById("rua").value;
+    const pagamento = document.getElementById("pagamento").value;
+
+    if (cart.length === 0) return alert("Seu carrinho está vazio!");
+    if (!nome || !tel || !cidade || !bairro || !rua || !pagamento) {
+        return alert("Por favor, preencha todos os dados de entrega e pagamento.");
+    }
+    finalizar(nome, tel, cidade, bairro, rua, pagamento);
+}
+
+function finalizar(nome, tel, cidade, bairro, rua, pagamento) {
+    let msg = `*Novo Pedido Adega Premium*%0A%0A`;
+    msg += `*DADOS DO CLIENTE*%0A👤 Nome: ${nome}%0A📞 Tel: ${tel}%0A%0A`;
+    msg += `*ENDEREÇO DE ENTREGA*%0A📍 Cidade: ${cidade}%0A🏘️ Bairro: ${bairro}%0A🏠 Rua/Quadra: ${rua}%0A%0A`;
+    msg += `*ITENS DO PEDIDO*%0A`;
+    const resumo = cart.reduce((acc, item) => { acc[item.nome] = (acc[item.nome] || 0) + 1; return acc; }, {});
+    for (let nome in resumo) { msg += `• ${resumo[nome]}x ${nome}%0A`; }
+    msg += `%0A💰 *Total: R$ ${document.getElementById("total").innerText}*%0A💳 Pagamento: *${pagamento === 'Pix' ? 'PIX (Comprovante em anexo)' : 'NA ENTREGA'}*%0A`;
+
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`);
+}
+
+render();
+</script>
+
+<script></script></body></html>
